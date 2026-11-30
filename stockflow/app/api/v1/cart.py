@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app import models, schemas
 from app.database import get_db
 from app.services.auth_services import get_current_user
+from app.schemas import cart
 
 router = APIRouter(prefix="/cart", tags=["Shopping Cart"])
 
@@ -50,10 +51,10 @@ def view_cart(
 
 
 @router.post(
-    "/items", response_model=schemas.CartResponse, status_code=status.HTTP_201_CREATED
+    "/items", response_model=cart.CartResponse, status_code=status.HTTP_201_CREATED
 )
 def add_to_cart(
-    item_in: schemas.cart.CartItemAdd,
+    item_in: cart.CartItemAdd,
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user),
 ):
@@ -99,10 +100,10 @@ def add_to_cart(
     return build_cart_response(cart, db)
 
 
-@router.patch("/items/{product_id}", response_model=schemas.cartResponse)
+@router.patch("/items/{product_id}", response_model=cart.CartResponse)
 def update_cart_item(
     product_id: int,
-    item_in: schemas.cart.CartItemUpdate,
+    item_in: cart.CartItemUpdate,
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user),
 ):

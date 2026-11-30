@@ -11,16 +11,17 @@ from app.services.auth_services import (
     get_password_hash,
     verify_password,
 )
+from app.schemas import user
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
 @router.post(
     "/register",
-    response_model=schemas.user.UserResponse,
+    response_model=user.UserResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def register(user: schemas.user.UserCreate, db: Session = Depends(get_db)):
+def register(user: user.UserCreate, db: Session = Depends(get_db)):
     try:
         hashed_pwd = get_password_hash(user.password)
         db_user = models.User(

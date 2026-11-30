@@ -6,18 +6,18 @@ from sqlalchemy.orm import Session
 
 from app import models, schemas
 from app.database import get_db
-from app.services.auth_services import get_current_user
+from app.schemas import product
 
 router = APIRouter(prefix="/products", tags=["Products & Categories"])
 
 
 @router.post(
     "/categories",
-    response_model=schemas.product.CategoryResponse,
+    response_model=product.CategoryResponse,
     status_code=status.HTTP_201_CREATED,
 )
 def create_category(
-    cat_in: schemas.product.CategoryCreate,
+    cat_in: product.CategoryCreate,
     db: Session = Depends(get_db),
 ):
     try:
@@ -40,11 +40,11 @@ def create_category(
 
 @router.post(
     "/",
-    response_model=schemas.product.ProductResponse,
+    response_model=product.ProductResponse,
     status_code=status.HTTP_201_CREATED,
 )
 def create_product(
-    product_in: schemas.product.ProductCreate,
+    product_in: product.ProductCreate,
     db: Session = Depends(get_db),
 ):
     if product_in.category_id is not None:

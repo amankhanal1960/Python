@@ -3,7 +3,7 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 
-class Productreate(BaseModel):
+class ProductCreate(BaseModel):
     name: str
     description: str
     price: Decimal = Field(..., ge=0)
@@ -14,7 +14,6 @@ class Productreate(BaseModel):
 class InventoryResponse(BaseModel):
     stock_quantity: int
     reserved_quantity: int
-    available_stock: int
     version: int
 
     @computed_field
@@ -31,7 +30,7 @@ class ProductResponse(BaseModel):
     description: str | None
     price: Decimal
     category_id: int | None
-    created_at: datetime
+    created_at: datetime.datetime
     inventory: InventoryResponse | None = None
 
     model_config = ConfigDict(from_attributes=True)
@@ -49,7 +48,7 @@ class CategoryResponse(BaseModel):
     slug: str
     parent_id: int | None
 
-    model_congif = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ProductWithInventoryResponse(BaseModel):

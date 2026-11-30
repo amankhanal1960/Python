@@ -1,5 +1,4 @@
 from decimal import Decimal
-from turtle import st
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 
